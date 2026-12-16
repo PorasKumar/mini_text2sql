@@ -9,6 +9,8 @@ import os
 from dotenv import load_dotenv
 from langchain_google_genai import ChatGoogleGenerativeAI
 
+from mangum import Mangum
+
 from src.schema_to_document import extract_schema_from_bytes
 from src.hybrid_search_logic import embed_store_retrieve
 from src.prompts import sql_query_gen_prompt
@@ -25,6 +27,9 @@ app = FastAPI(
     description="API that converts plain English queries into SQL based on provided schema.",
     version="1.0.0"
 )
+
+#handler for AWS Lambda
+handler = Mangum(app)
 
 #pydantic class for SQL query response by LLM
 class TextToSQLResponse(BaseModel):
